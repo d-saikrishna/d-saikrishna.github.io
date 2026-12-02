@@ -1,80 +1,824 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blogs </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing, Talks &amp; Media | Sai Krishna Dammalapati</title>
   <link rel="icon" href="https://d-saikrishna.github.io/assets/vectorstock_43755881.png" type="image/jpeg">
-  <!-- <a href="https://www.vectorstock.com/royalty-free-vector/neural-networks-human-brain-logo-icon-chip-vector-43755881">Vector image by VectorStock / vectorstock</a> -->
   <link rel="stylesheet" href="https://d-saikrishna.github.io/styles.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
-  <script type="text/javascript">
-        const originalTitle = document.title;
 
-        document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-            document.title = "💔 You left me";
-        } else {
-            document.title = originalTitle;
-        }
-        });
+  <style>
+    /* Consistent Sidebar & Base Typography across all pages */
+    @media (min-width: 960px) {
+      .container { display: flex; }
+      .sidebar {
+        position: fixed;
+        width: 240px;
+        height: 100vh;
+        text-align: left;
+        background-color: #265a87;
+        padding: 1.5rem 1.25rem;
+        overflow-y: auto;
+      }
+      .sidebar-about img { width: 120px; border-radius: 50%; }
+      .sidebar-about .lead { text-align: left; font-size: 0.95rem; }
+      .sidebar-nav-item { display: block; }
+      .sidebar-nav-item::after { content: ""; }
+      .sidebar-nav-external { display: block; margin: 0.3rem 0; }
+      .content {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+        max-width: 900px;
+        padding: 2.5rem 3rem;
+      }
+    }
+
+    html {
+      font-size: 17px;
+    }
+
+    body {
+      color: #222;
+      background-color: #fafafa;
+      font-family: "PT Sans", Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header & Top Navigation Pills */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid #e2e2e2;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-header h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: #1a1a1a;
+    }
+
+    .scholar-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #265a87;
+      text-decoration: none;
+    }
+
+    .scholar-link:hover {
+      text-decoration: underline;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid #d4d4d4;
+      color: #444;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #265a87;
+      color: #265a87;
+    }
+
+    .tab-btn.active {
+      background: #265a87;
+      border-color: #265a87;
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Essays Section */
+    .year-group {
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 6px;
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .year-heading {
+      margin: 0 0 0.85rem;
+      font-size: 1.1rem;
+      color: #265a87;
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 0.45rem;
+    }
+
+    .essay-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .essay-list li {
+      border-bottom: 1px dashed #efefef;
+    }
+
+    .essay-list li:last-child {
+      border-bottom: none;
+    }
+
+    .essay-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.6rem 0.4rem;
+      text-decoration: none;
+      color: #222;
+      border-radius: 4px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .essay-list a:hover {
+      background: #f4f7fa;
+      color: #265a87;
+    }
+
+    .essay-source {
+      font-size: 0.78rem;
+      color: #666;
+      background: #f2f4f7;
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Cards (Talks & Media) */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .entry-card {
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 6px;
+      padding: 1.35rem 1.55rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .entry-card:hover {
+      border-color: #b8c9d9;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 1.16rem;
+      color: #1a1a1a;
+    }
+
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .type-pill {
+      font-size: 0.78rem;
+      color: #265a87;
+      background: #f0f5fa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .year-tag {
+      font-size: 0.8rem;
+      color: #666;
+      background: #f0f2f5;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .entry-body p {
+      margin: 0 0 0.75rem;
+      color: #3a3a3a;
+      font-size: 0.97rem;
+    }
+
+    .entry-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.95rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed #ececec;
+    }
+
+    .entry-links a {
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: #265a87;
+      background: #f4f7fa;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid #dce5ee;
+    }
+
+    .entry-links a:hover {
+      background: #265a87;
+      color: #fff;
+      border-color: #265a87;
+    }
+
+    .entry-links a.primary-link {
+      font-weight: 700;
+      border-color: #265a87;
+    }
+
+    /* Press Mentions List */
+    .press-list {
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+    }
+
+    .press-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed #efefef;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .press-list li:last-child {
+      border-bottom: none;
+    }
+
+    .press-list a {
+      color: #222;
+      text-decoration: none;
+    }
+
+    .press-list a:hover {
+      color: #265a87;
+      text-decoration: underline;
+    }
+
+    .press-outlet {
+      font-weight: 700;
+      color: #265a87;
+    }
+
+    /* Click-to-Play YouTube Facade */
+    .yt-lite {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      padding-top: 56.25%;
+      margin-top: 0.85rem;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+    }
+
+    @media (min-width: 720px) {
+      .yt-lite {
+        padding-top: 348px; /* 16:9 for 620px max-width */
+      }
+    }
+
+    .yt-lite img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+      transition: opacity 0.15s ease;
+    }
+
+    .yt-lite:hover img {
+      opacity: 1;
+    }
+
+    .yt-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 38px;
+      background: rgba(20, 20, 20, 0.85);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .yt-lite:hover .yt-play-btn {
+      background: #265a87;
+    }
+
+    .yt-play-btn::after {
+      content: "";
+      border-style: solid;
+      border-width: 8px 0 8px 15px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+
+    .yt-lite iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    const originalTitle = document.title;
+    document.addEventListener("visibilitychange", function () {
+      document.title = document.hidden ? "💔 You left me" : originalTitle;
+    });
     (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "itr8gkl2n0");
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZTT8BJV0Z"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-gtag('config', 'G-2ZTT8BJV0Z');
-</script>
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZTT8BJV0Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2ZTT8BJV0Z');
+  </script>
 </head>
 
 <body>
   <div class="container">
     <div class="sidebar">
-    
-        <div class="sidebar-about">
-            <img src="https://d-saikrishna.github.io/assets/me.png">
-            <h1 id="name"></h1>
-            <p id="description" class="lead"></p>
-        </div>
-
-        <ul id="menu" class="sidebar-nav">
-            <!-- <li class="sidebar-nav-item">
-                <a href="https://d-saikrishna.github.io/Blogs/index.html">Blogs</a>
-            -->
-        </ul>
-
-        <ul id="socialmedia" class="sidebar-nav">
-            <!-- <li class="sidebar-nav-external">
-                <img class="externalicon" src="assets/github.png">
-                <a href="https://github.com/d-saikrishna">GitHub</a>abou
-            -->
-        </ul>
-        
+      <div class="sidebar-about">
+        <img src="https://d-saikrishna.github.io/assets/me.png" alt="Sai Krishna">
+        <h1 id="name"></h1>
+        <p id="description" class="lead"></p>
+      </div>
+      <ul id="menu" class="sidebar-nav"></ul>
+      <ul id="socialmedia" class="sidebar-nav"></ul>
     </div>
 
     <div class="content">
-      <!-- Tabs -->
-      <div class="tabs">
-          <div class="tab" onclick="openTab('essays')"> Essays</div>
-          <div class="tab" onclick="openTab('talks')">Talks </div>
-          <div class="tab" onclick="openTab('media')">Media </div>
+      <div class="page-header">
+        <h2>Writing, Talks &amp; Media</h2>
+        <a class="scholar-link" href="https://scholar.google.com/citations?user=A5xsYu0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+          Google Scholar Profile ↗
+        </a>
       </div>
-      
-      <!-- Tab Content -->
-      <div id="essays-content" class="tab-content"></div>
-      <div id="talks-content" class="tab-content"></div>
-      <div id="media-content" class="tab-content"></div>
+
+      <!-- Tabs -->
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="essays" role="tab">Essays (15)</button>
+        <button class="tab-btn" data-tab="talks" role="tab">Talks &amp; Workshops (9)</button>
+        <button class="tab-btn" data-tab="media" role="tab">Media &amp; Press (7)</button>
+      </div>
+
+      <!-- TAB 1: ESSAYS -->
+      <section id="essays-panel" class="tab-panel active">
+        <div class="year-group">
+          <h3 class="year-heading">2026</h3>
+          <ol class="essay-list">
+            <li><a href="./vagina_monologues_review.html"><span>Vagina Monologues | Play Review</span><span class="essay-source">Review</span></a></li>
+            <li><a href="./reservation.html"><span>Thinking about reservations</span><span class="essay-source">Essay</span></a></li>
+            <li><a href="./catalytic-convertor-policy.html"><span>Story of Catalytic convertors in Indian environmental policy</span><span class="essay-source">Policy</span></a></li>
+            <li><a href="https://urbanemissionsinfo.medium.com/how-information-makes-a-difference-or-not-9f90c4349fce"><span>How information makes a difference (or not) in air quality?</span><span class="essay-source">Medium ↗</span></a></li>
+            <li><a href="./chaduvu.html"><span>చదువు (Chaduvu) by K Kodavatiganti Kutumbarao | Book Review</span><span class="essay-source">Book Review</span></a></li>
+            <li><a href="./commodification.html"><span>A few thoughts on Commodification | వ్యాపారీకరణ గురించి కొన్ని ఆలోచనలు</span><span class="essay-source">Bilingual</span></a></li>
+            <li><a href="./manishi-marxism.html"><span>మనిషి-మార్క్సిజం (Man and Marxism) by K Balagopal | Book Review</span><span class="essay-source">Book Review</span></a></li>
+            <li><a href="./commodification-of-air.html"><span>Commodification of air</span><span class="essay-source">Essay</span></a></li>
+            <li><a href="./how-to-gift.html"><span>How to gift?</span><span class="essay-source">Essay</span></a></li>
+          </ol>
+        </div>
+
+        <div class="year-group">
+          <h3 class="year-heading">2025</h3>
+          <ol class="essay-list">
+            <li><a href="./balagopal-science-essays.html"><span>బాలగోపాల్ సైన్స్ వ్యాసాలు (Balagopal's Essays on Science) | Book Review</span><span class="essay-source">Book Review</span></a></li>
+            <li><a href="./rationalisation.html"><span>Rationalisation</span><span class="essay-source">Essay</span></a></li>
+            <li><a href="https://dsaikrishna.substack.com/p/why-do-you-tell-a-story"><span>Why do you tell a story?</span><span class="essay-source">Substack ↗</span></a></li>
+            <li><a href="https://dsaikrishna.substack.com/p/oh-pottery-has-science"><span>Oh! Pottery has science?</span><span class="essay-source">Substack ↗</span></a></li>
+            <li><a href="https://dsaikrishna.substack.com/p/pragmatic-romanticism"><span>Pragmatic Romanticism</span><span class="essay-source">Substack ↗</span></a></li>
+            <li><a href="https://dsaikrishna.substack.com/p/horse-riding-diaries-posting-trot"><span>Horse riding | Posting Trot</span><span class="essay-source">Substack ↗</span></a></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- TAB 2: TALKS & WORKSHOPS -->
+      <section id="talks-panel" class="tab-panel">
+        <div class="card-list">
+
+          <article class="entry-card" id="shehrcrrao26">
+            <div class="entry-top">
+              <h3 class="entry-title">A Walk and Talk about Dr. C.R. Rao</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Walk &amp; Talk</span>
+                <span class="year-tag">2026</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Hosted a walk as part of <a href="https://www.shehrfestival.com/walks/a-street-for-science-cr-rao-road-gachibowli" target="_blank" rel="noopener noreferrer">Shehr Walk Festival, Hyderabad</a> at the CR Rao Gallery in <a href="https://crraoaimscs.res.in/" target="_blank" rel="noopener noreferrer">AIMSCS</a>, tracing the evolution of statistics in India from dice games to National Sample Surveys (NSS).</p>
+            </div>
+          </article>
+
+          <article class="entry-card" id="lpsolvecon26">
+            <div class="entry-top">
+              <h3 class="entry-title">Workshop on Linear Programming: "Using Math to Fix City Problems"</h3>
+              <div class="entry-meta">
+                <span class="type-pill">75-Min Workshop</span>
+                <span class="year-tag">2026</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Hosted at <a href="https://www.instagram.com/p/DU7ft9WkzBb/" target="_blank" rel="noopener noreferrer">Entangled Science Summit, Hyderabad</a> and <a href="https://www.reapbenefit.org/solvecon2026" target="_blank" rel="noopener noreferrer">SolveCon 2026</a> (Reap Benefit) at PES University, Bengaluru.</p>
+              <p>Starts with solving a 2-variable exam time-management problem graphically on a blackboard, moves to OpenSolver on Google Sheets (and Excel Solver / Python PuLP) for multi-variable problems, and ends by applying optimization to Bengaluru's air pollution and nutrition planning—sparking conversations around how values like democracy, sustainability, and non-violence translate into mathematical constraints.</p>
+              <p><em>Reach out if you'd like to host this workshop elsewhere.</em></p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://docs.google.com/spreadsheets/d/1CQNqoLH6A96AuVs5qFmujhTtHefcSIhHx2lsWy4qR34/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Workshop Google Sheet ↗</a>
+            </div>
+          </article>
+
+          <article class="entry-card" id="indiafoss5">
+            <div class="entry-top">
+              <h3 class="entry-title">Talk at IndiaFOSS 5.0 on AQI Bulletins Data</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Conference Talk</span>
+                <span class="year-tag">2025</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Introduced the <a href="https://urbanemissionsinfo.github.io/AQI_bulletins/data/index.html">AQI Bulletins dataset</a> at IndiaFOSS 5.0. Read more about the project <a href="https://d-saikrishna.github.io/Data/index.html#aqibulletins">here</a>.</p>
+              <div class="yt-lite" data-id="WR6DFP0zJFU" data-title="IndiaFOSS 5.0 Talk on AQI Bulletins">
+                <img src="https://i.ytimg.com/vi/WR6DFP0zJFU/hqdefault.jpg" alt="IndiaFOSS 5.0 Talk thumbnail" loading="lazy">
+                <div class="yt-play-btn" aria-label="Play IndiaFOSS 5.0 Talk"></div>
+              </div>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://urbanemissionsinfo.github.io/AQI_bulletins/">AQI Visualization ↗</a>
+              <a href="https://github.com/urbanemissionsinfo/AQI_bulletins">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="entry-card" id="nast">
+            <div class="entry-top">
+              <h3 class="entry-title">Openness as a Strategic Choice</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Webinar</span>
+                <span class="year-tag">2025</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>A 1-hour webinar delivered to Network for Advanced Study of Technology &amp; Geopolitics (NAST) Fellows at the Takshashila Institution, exploring the intersection between open-source software, hardware, open standards, and geopolitics.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://drive.google.com/file/d/1iqOlbZl5NBx-qfCOK_GmHxzxBAAE7zHZ/view?ts=68a2d82e" target="_blank" rel="noopener noreferrer">Webinar Video ↗</a>
+              <a href="./openness-strategicchoice.html">Script of the Webinar</a>
+            </div>
+          </article>
+
+          <article class="entry-card" id="indiafoss4">
+            <div class="entry-top">
+              <h3 class="entry-title">Talk at IndiaFOSS 4.0 on Air Pollution Tools</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Conference Talk</span>
+                <span class="year-tag">2024</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Introduced the open-source <a href="https://d-saikrishna.github.io/Data/index.html#pollutioncalculators">pollution calculators</a> project at IndiaFOSS 4.0 (plus a companion session on air pollution science at the FOSS-U Hyderabad meetup).</p>
+              <div class="yt-lite" data-id="IBetr-Tbs3s" data-title="IndiaFOSS 4.0 Talk on Air Pollution Tools">
+                <img src="https://i.ytimg.com/vi/IBetr-Tbs3s/hqdefault.jpg" alt="IndiaFOSS 4.0 Talk thumbnail" loading="lazy">
+                <div class="yt-play-btn" aria-label="Play IndiaFOSS 4.0 Talk"></div>
+              </div>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://docs.google.com/presentation/d/1a4k2D0E1i3TOHnyeuRTvBCaRXfKOyhW1hYqssShY_cU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Presentation ↗</a>
+              <a href="https://github.com/urbanemissions-info/pollutioncalculators">GitHub Repo</a>
+              <a href="https://www.youtubetrimmer.com/view/?v=NCfwJCEk5t0&start=1094&end=2894&loop=1" target="_blank" rel="noopener noreferrer">FOSS-U Hyderabad Clip</a>
+            </div>
+          </article>
+
+          <article class="entry-card" id="fossu-panel">
+            <div class="entry-top">
+              <h3 class="entry-title">Panel Discussion: FOSS and Public Policy</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Panel</span>
+                <span class="year-tag">2024</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Participated in a panel organized by the FOSS United Bengaluru chapter discussing the intersection of open-source ecosystems and public policy.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://dsaikrishna.notion.site/FOSS-Public-Policy-FOSSU-Panel-9b7f519274c64e0cb1b2493e2c11e27c" target="_blank" rel="noopener noreferrer">Panel Notes ↗</a>
+            </div>
+          </article>
+
+          <article class="entry-card" id="indiafoss3">
+            <div class="entry-top">
+              <h3 class="entry-title">Talk at IndiaFOSS 3.0: Using Open Data for Flood Management in Assam</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Conference Talk</span>
+                <span class="year-tag">2023</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>FOSS and flood management are the topics I began my career with—my first national conference talk focused on building open geospatial datasets for Assam's flood response.</p>
+              <div class="yt-lite" data-id="VZQRTUo2Xkk" data-title="IndiaFOSS 3.0 Talk on Assam Flood Open Data">
+                <img src="https://i.ytimg.com/vi/VZQRTUo2Xkk/hqdefault.jpg" alt="IndiaFOSS 3.0 Talk thumbnail" loading="lazy">
+                <div class="yt-play-btn" aria-label="Play IndiaFOSS 3.0 Talk"></div>
+              </div>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://docs.google.com/presentation/d/1WiY6pb9t9I1XTru4AA8MiOodf9GBJYY2G8NJIRoqjNQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Presentation ↗</a>
+              <a href="https://github.com/CivicDataLab/IDS-DRR-Data-Sources">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="entry-card" id="nlp-elr">
+            <div class="entry-top">
+              <h3 class="entry-title">Using NLP for Empirical Legal Research (ELR)</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Meetup Talk</span>
+                <span class="year-tag">2023</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Presented how Empirical Legal Research works and demonstrated NLP pipelines—from regex to ML models—to extract structured variables from Indian court judgments.</p>
+              <div class="yt-lite" data-id="WcfmmwHGdC4" data-title="Talk on NLP for Empirical Legal Research">
+                <img src="https://i.ytimg.com/vi/WcfmmwHGdC4/hqdefault.jpg" alt="NLP for ELR Talk thumbnail" loading="lazy">
+                <div class="yt-play-btn" aria-label="Play NLP for ELR Talk"></div>
+              </div>
+            </div>
+            <div class="entry-links">
+              <a href="https://youtu.be/xSibto2cLoA" target="_blank" rel="noopener noreferrer">HydPy Meetup Talk ↗</a>
+              <a href="https://enfoldindia.org/wp-content/uploads/2024/07/Report1-ChildLabour_web-2.pdf" target="_blank" rel="noopener noreferrer">Enfold Research Report (PDF)</a>
+            </div>
+          </article>
+
+          <article class="entry-card" id="foss-101">
+            <div class="entry-top">
+              <h3 class="entry-title">FOSS 101 (Interactive Quiz Session)</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Meetup Talk</span>
+                <span class="year-tag">2023</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Introduced the fundamentals of Free and Open Source Software at FOSS United's Hyderabad meetup using a live quiz format.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://docs.google.com/presentation/d/1CcCZUxzOAMxrSM269AklMKbCbxNnbV-gyODmMqzpU_s/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Talk Presentation ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- TAB 3: MEDIA & PRESS -->
+      <section id="media-panel" class="tab-panel">
+        <div class="card-list">
+
+          <article class="entry-card" id="mediamentions">
+            <div class="entry-top">
+              <h3 class="entry-title">Media Mentions &amp; Coverage</h3>
+              <span class="type-pill">Press</span>
+            </div>
+            <ul class="press-list">
+              <li>
+                <a href="https://epaper.sakshi.com/article/Serilingampally?OrgId=129ea907dd4&eid=133&imageview=1&standalone=1&device=desktop" target="_blank" rel="noopener noreferrer">
+                  <span class="press-outlet">Sakshi:</span> Shehr Walk Festival at CR Rao Gallery
+                </a>
+                <span class="year-tag">2026</span>
+              </li>
+              <li>
+                <a href="https://www.hindustantimes.com/cities/delhi-news/covid-lockdown-level-curbs-could-help-clean-delhi-s-air-by-2040-study-101764529046733.html#google_vignette" target="_blank" rel="noopener noreferrer">
+                  <span class="press-outlet">Hindustan Times:</span> Covid lockdown-level curbs could help clean Delhi’s air by 2040
+                </a>
+                <span class="year-tag">2025</span>
+              </li>
+              <li>
+                <a href="https://frontline.thehindu.com/environment/supreme-court-stops-tree-felling-hyderabad-kancha-gachibowli-students-protest/article69407560.ece" target="_blank" rel="noopener noreferrer">
+                  <span class="press-outlet">The Hindu Frontline:</span> On Deforestation at Kancha Gachibowli Forest Area
+                </a>
+                <span class="year-tag">2025</span>
+              </li>
+              <li>
+                <a href="https://www.telegraphindia.com/india/urban-sitting-ducks-on-pollution-most-indian-cities-lack-air-quality-assessment-mechanism/cid/2071444#goog_rewarded" target="_blank" rel="noopener noreferrer">
+                  <span class="press-outlet">Telegraph India:</span> On AQI analysis in Indian cities
+                </a>
+                <span class="year-tag">2024</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <h3 class="entry-title">Stories of Urban Climate Change: Air</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Podcast / Live Story</span>
+                <span class="year-tag">2026</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p><a href="https://www.storycollider.org/" target="_blank" rel="noopener noreferrer">The Story Collider</a> recorded my personal story about working on air pollution (starts at 18:30).</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://art19.com/shows/the-story-collider/episodes/35ef75cd-c443-493b-9b77-d4470e6d077d" target="_blank" rel="noopener noreferrer">Listen on ART19 (18:30) ↗</a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <h3 class="entry-title">Envisaging a New Economy | Experiences from Proto-Village</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Longform</span>
+                <span class="year-tag">2021</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Volunteered at Proto-Village, a prototype for a resilient rural community, and documented its experiments across natural construction, agriculture, education, and decentralized energy.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://vikalpsangam.org/article/proto-village-a-prototype-of-a-vikalp-economy/" target="_blank" rel="noopener noreferrer">Read on Vikalp Sangam ↗</a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <h3 class="entry-title">What is Helicopter Money and Quantitative Easing?</h3>
+              <div class="entry-meta">
+                <span class="type-pill">TV5 Explainer</span>
+                <span class="year-tag">2020</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Scripted and explained Helicopter Money and Quantitative Easing for TV5 during COVID-19 economic recovery debates.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://www.youtube.com/watch?v=AvvVbKfynCU" target="_blank" rel="noopener noreferrer">TV5 Story (Telugu) ↗</a>
+              <a href="https://dsaikrishna.wordpress.com/2020/04/14/what-is-helicopter-money-and-quantitative-easing-will-they-help-the-economy/" target="_blank" rel="noopener noreferrer">English Version</a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <h3 class="entry-title">Why is a Good Medical Devices Industry Essential for India?</h3>
+              <div class="entry-meta">
+                <span class="type-pill">TV5 Explainer</span>
+                <span class="year-tag">2020</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Explainer piece for TV5 on strengthening domestic medical device manufacturing in India.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://www.youtube.com/watch?v=U1ovjV9dkGo" target="_blank" rel="noopener noreferrer">TV5 Story (Telugu) ↗</a>
+              <a href="https://dsaikrishna.wordpress.com/2020/04/10/why-is-a-good-medical-devices-industry-essential-for-india/" target="_blank" rel="noopener noreferrer">English Version</a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <h3 class="entry-title">World Hunger Day: Overflowing Granaries, Starving Children</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Op-Ed</span>
+                <span class="year-tag">2020</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Written for Outlook India on hunger in India and why empowering women sits at the center of solving nutrition security.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://planet.outlookindia.com/opinions/world-hunger-day-overflowing-granaries-starving-children-news-413525" target="_blank" rel="noopener noreferrer">Read on Outlook India ↗</a>
+            </div>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <h3 class="entry-title">How Will India Gain "Herd Immunity" Against Corona?</h3>
+              <div class="entry-meta">
+                <span class="type-pill">Live TV Panel</span>
+                <span class="year-tag">2020</span>
+              </div>
+            </div>
+            <div class="entry-body">
+              <p>Participated in a live discussion on TV5 breaking down the epidemiology behind herd immunity.</p>
+            </div>
+            <div class="entry-links">
+              <a class="primary-link" href="https://youtu.be/XmkS1_NH3Zk?si=it9L9przO5oBB2Us" target="_blank" rel="noopener noreferrer">TV5 Segment (Telugu) ↗</a>
+              <a href="https://dsaikrishna.wordpress.com/2020/04/20/how-will-india-gain-herd-immunity-against-corona/" target="_blank" rel="noopener noreferrer">English Version</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
   </div>
 
-<script src="script.js"></script>
-<script src="https://d-saikrishna.github.io/dynamic-sidebar.js"></script>
+  <script src="https://d-saikrishna.github.io/dynamic-sidebar.js"></script>
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function activateTab(tabName, updateHash = true) {
+      if (!['essays', 'talks', 'media'].includes(tabName)) tabName = 'essays';
+
+      tabButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === `${tabName}-panel`);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', `#${tabName}`);
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    // Support direct URL hashes like #talks or #media (or specific anchor IDs inside a tab)
+    function syncFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash) return;
+      if (['essays', 'talks', 'media'].includes(hash)) {
+        activateTab(hash, false);
+        return;
+      }
+      const targetEl = document.getElementById(hash);
+      if (targetEl) {
+        const parentPanel = targetEl.closest('.tab-panel');
+        if (parentPanel) {
+          activateTab(parentPanel.id.replace('-panel', ''), false);
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+
+    // Click-to-play YouTube thumbnails
+    document.querySelectorAll('.yt-lite').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.id;
+        const title = el.dataset.title || 'YouTube video';
+        el.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }, { once: true });
+    });
+  </script>
 </body>
 </html>

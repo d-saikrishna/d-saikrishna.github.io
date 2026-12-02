@@ -1,44 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Krishnapedia</title>
-    <link rel="stylesheet" href="https://d-saikrishna.github.io/styles.css">
+	<link rel="icon" href="https://d-saikrishna.github.io/assets/vectorstock_43755881.png" type="image/jpeg">
+	<link rel="stylesheet" href="https://d-saikrishna.github.io/styles.css">
 	<link rel="stylesheet" href="styles/index.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700">
 	<style>
-		body {
-			margin: 0;
-			padding: 0;
+		/* Consistent sidebar width & layout across pages */
+		@media (min-width: 960px) {
+			.container {
+				display: flex;
+			}
+			.sidebar {
+				position: fixed;
+				width: 240px;
+				height: 100vh;
+				text-align: left;
+				background-color: #265a87;
+				padding: 1.5rem 1.25rem;
+				overflow-y: auto;
+			}
+			.sidebar-about img {
+				width: 120px;
+				border-radius: 50%;
+			}
+			.sidebar-about .lead {
+				text-align: left;
+				font-size: 0.95rem;
+			}
+			.sidebar-nav-item {
+				display: block;
+			}
+			.sidebar-nav-item::after {
+				content: "";
+			}
+			.sidebar-nav-external {
+				display: block;
+				margin: 0.3rem 0;
+			}
+			.content {
+				margin-left: 240px;
+				width: calc(100% - 240px);
+				padding: 2.5rem 3rem;
+			}
 		}
 	</style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
-  <script type="text/javascript">
-        const originalTitle = document.title;
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+	<script type="text/javascript">
+		const originalTitle = document.title;
 
-        document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-            document.title = "💔 You left me";
-        } else {
-            document.title = originalTitle;
-        }
-        });
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "itr8gkl2n0");
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZTT8BJV0Z"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
+		document.addEventListener("visibilitychange", function () {
+			if (document.hidden) {
+				document.title = "💔 You left me";
+			} else {
+				document.title = originalTitle;
+			}
+		});
+		(function(c,l,a,r,i,t,y){
+			c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+			t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+			y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+		})(window, document, "clarity", "script", "itr8gkl2n0");
+	</script>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZTT8BJV0Z"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
 
-gtag('config', 'G-2ZTT8BJV0Z');
-</script>
-
+		gtag('config', 'G-2ZTT8BJV0Z');
+	</script>
 </head>
 
 <body>
@@ -46,7 +81,7 @@ gtag('config', 'G-2ZTT8BJV0Z');
     <div class="sidebar">
     
         <div class="sidebar-about">
-            <img src="https://d-saikrishna.github.io/assets/me.png">
+            <img src="https://d-saikrishna.github.io/assets/me.png" alt="Sai Krishna">
             <h1 id="name"></h1>
             <p id="description" class="lead"></p>
         </div>

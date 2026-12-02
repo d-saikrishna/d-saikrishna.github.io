@@ -1,126 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <head>
-        <title>Theatre & Cinema</title> </title>
-        <link rel="icon" href="https://d-saikrishna.github.io/assets/vectorstock_43755881.png" type="image/jpeg">
-        <!-- <a href="https://www.vectorstock.com/royalty-free-vector/neural-networks-human-brain-logo-icon-chip-vector-43755881">Vector image by VectorStock / vectorstock</a> -->
-        <link rel="stylesheet" href="https://d-saikrishna.github.io/styles.css">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
-        <script type="text/javascript">
-        const originalTitle = document.title;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatre &amp; Cinema | Sai Krishna Dammalapati</title>
+  <link rel="icon" href="https://d-saikrishna.github.io/assets/vectorstock_43755881.png" type="image/jpeg">
+  <link rel="stylesheet" href="https://d-saikrishna.github.io/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700">
 
-        document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-            document.title = "💔 You left me";
-        } else {
-            document.title = originalTitle;
-        }
-        });
-          (function(c,l,a,r,i,t,y){
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", "itr8gkl2n0");
-      </script>
-      <!-- Google tag (gtag.js) -->
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZTT8BJV0Z"></script>
-      <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      
-      gtag('config', 'G-2ZTT8BJV0Z');
-      </script>
-      </head>
-      
+  <style>
+    @media (min-width: 960px) {
+      .container { display: flex; }
+      .sidebar {
+        position: fixed;
+        width: 240px;
+        height: 100vh;
+        text-align: left;
+        background-color: #265a87;
+        padding: 1.5rem 1.25rem;
+        overflow-y: auto;
+      }
+      .sidebar-about img { width: 120px; border-radius: 50%; }
+      .sidebar-about .lead { text-align: left; font-size: 0.95rem; }
+      .sidebar-nav-item { display: block; }
+      .sidebar-nav-item::after { content: ""; }
+      .sidebar-nav-external { display: block; margin: 0.3rem 0; }
+      .content {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+        max-width: 880px;
+        padding: 2.5rem 3rem;
+      }
+    }
+
+    body {
+      color: #222;
+      background-color: #fafafa;
+      font-size: 17px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid #e2e2e2;
+      margin-bottom: 1.25rem;
+    }
+
+    .stage-header h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: #1a1a1a;
+    }
+
+    .stage-subtitle {
+      margin: 0.25rem 0 0;
+      color: #555;
+      font-size: 0.98rem;
+      font-style: italic;
+    }
+
+    .portfolio-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #265a87;
+      background: #fff;
+      border: 1px solid #265a87;
+      padding: 0.4rem 0.85rem;
+      border-radius: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .portfolio-btn:hover {
+      background: #265a87;
+      color: #fff;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 1px solid #d4d4d4;
+      color: #444;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #265a87;
+      color: #265a87;
+    }
+
+    .filter-btn.active {
+      background: #265a87;
+      border-color: #265a87;
+      color: #fff;
+    }
+
+    .reel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .reel-card {
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 6px;
+      padding: 1.35rem 1.55rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .reel-card:hover {
+      border-color: #b8c9d9;
+    }
+
+    .reel-card.hidden {
+      display: none;
+    }
+
+    .reel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .reel-title {
+      margin: 0;
+      font-size: 1.18rem;
+      color: #1a1a1a;
+    }
+
+    .reel-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .role-pill {
+      font-size: 0.78rem;
+      color: #265a87;
+      background: #f0f5fa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .year-tag {
+      font-size: 0.8rem;
+      color: #666;
+      background: #f0f2f5;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .reel-note {
+      margin: 0 0 0.85rem;
+      color: #3a3a3a;
+      font-size: 0.98rem;
+    }
+
+    /* Click-to-Play Thumbnail Facade */
+    .yt-lite {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+    }
+
+    .yt-lite img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+      transition: opacity 0.15s ease, transform 0.2s ease;
+    }
+
+    .yt-lite:hover img {
+      opacity: 1;
+      transform: scale(1.01);
+    }
+
+    .yt-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 40px;
+      background: rgba(20, 20, 20, 0.85);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .yt-lite:hover .yt-play-btn {
+      background: #265a87;
+    }
+
+    .yt-play-btn::after {
+      content: "";
+      border-style: solid;
+      border-width: 8px 0 8px 15px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+
+    .yt-lite iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    const originalTitle = document.title;
+    document.addEventListener("visibilitychange", function () {
+      document.title = document.hidden ? "💔 You left me" : originalTitle;
+    });
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "itr8gkl2n0");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZTT8BJV0Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2ZTT8BJV0Z');
+  </script>
 </head>
+
 <body>
-    <body>
-        <div class="container">
-          <div class="sidebar">
-          
-              <div class="sidebar-about">
-                  <img src="https://d-saikrishna.github.io/assets/me.png">
-                  <h1 id="name"></h1>
-                  <p id="description" class="lead"></p>
-              </div>
-      
-              <ul id="menu" class="sidebar-nav">
-                  <!-- <li class="sidebar-nav-item">
-                      <a href="https://d-saikrishna.github.io/Blogs/index.html">Blogs</a>
-                  -->
-              </ul>
-      
-              <ul id="socialmedia" class="sidebar-nav">
-                  <!-- <li class="sidebar-nav-external">
-                      <img class="externalicon" src="assets/github.png">
-                      <a href="https://github.com/d-saikrishna">GitHub</a>abou
-                  -->
-              </ul>
-              
-          </div>
-      
-          <div class="content">
-                        
-            <!-- Tab Content -->
-            <div id="natana-content" class="tab-content">
-                <h3>Living multiple lives</h3>
-                <a href="Krishna Actor Portfolio.pdf" download="Krishna Actor Portfolio.pdf.pdf">Download Krishna's Acting Portfolio</a>
-            
-                <!-- Post -->
-                <div id="pothunna" class="post" style="width: 100%; min-width: 400px; max-width: 800px;">
-                    <h4>Pothunna - Short film [2025]</h4>
-                    <p> She’s dying to act. He can't watch her dead. </p>
-                    <div style="position: relative; width: 100%; overflow: hidden; padding-top: 56.25%;">             
-                        <iframe style="position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%; border: none;" src="https://www.youtube.com/embed/eVXmtHGpBYQ?si=K2THO9BASRG_s0X1" width="560" height="315" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                    </div>
-                <div >
+  <div class="container">
+    <div class="sidebar">
+      <div class="sidebar-about">
+        <img src="https://d-saikrishna.github.io/assets/me.png" alt="Sai Krishna">
+        <h1 id="name"></h1>
+        <p id="description" class="lead"></p>
+      </div>
+      <ul id="menu" class="sidebar-nav"></ul>
+      <ul id="socialmedia" class="sidebar-nav"></ul>
+    </div>
 
-                <!-- Post -->
-                <div id="sidhu" class="post" style="width: 100%; min-width: 400px; max-width: 800px;">
-                    <h4>SIDHU - Short film [2024]</h4>
-                    <p> Acted as Rahul. </p>
-                    <div style="position: relative; width: 100%; overflow: hidden; padding-top: 56.25%;">             
-                        <iframe style="position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%; border: none;" src="https://www.youtube.com/embed/kx3KXnqlNxE?si=VOGTtEwU-g5mpgrc" width="560" height="315" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                    </div>
-                <div >
-
-                <!-- Post-->
-                <div id="iam-manto" class="post" style="width: 100%; min-width: 400px; max-width: 800px;">
-                    <h4>Monologue - Saadat Hassan Manto [2023]</h4>
-                    <p>I performed a Monologue of Saadat Hassan Manto in my first theatrical performance. </p>
-                    <div style="position: relative; width: 100%; overflow: hidden; padding-top: 56.25%;">
-                        <iframe style="position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%; border: none;" src="https://www.youtube.com/embed/5HSWG1XszNc?si=4jco7b_yoWjRkJ9c&amp;controls=0" width="560" height="315" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                    </div>
-                <div>
-            
-                <!-- Post 2 -->
-                <div id="unsent" class="post" style="width: 100%; min-width: 400px; max-width: 800px;">
-                    <h4>UNSENT - Microfilm [2023]</h4>
-                    <p>I wrote and acted out a microfilm UNSENT. Directed and produced by best friend Nanda Kishore.  </p>
-                    <div style="position: relative; width: 100%; overflow: hidden; padding-top: 56.25%;">             
-                        <iframe style="position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%; border: none;" src="https://www.youtube.com/embed/3X_xKJdklnE?si=lIAYsH8-I1RHUhim" width="560" height="315" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                    </div>
-                <div >
-                
-                <!-- Post 3 -->
-                <div id="unsent" class="post" style="width: 100%; min-width: 400px; max-width: 800px;">
-                    <h4>Fisherman act [2014]</h4>
-                    <p>I performed Kamal Haasan's fisherman act from the movie Shubha Sankalpam at NITK. The video quality is bad. But this is a video that instills confidence in me :)</p>
-                    <div style="position: relative; width: 100%; overflow: hidden; padding-top: 56.25%;">             
-                        <iframe style="position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%; border: none;" src="https://www.youtube.com/embed/xqkgYQtbTWU?si=r9NtUJLgIGrZ2DrV" width="560" height="315" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                    </div>
-                <div >
-            
-                <!-- Add more posts as needed -->
-            </body>
-            </html>
-            
-            </div>
+    <div class="content">
+      <div class="stage-header">
+        <div>
+          <h2>Theatre &amp; Cinema</h2>
+          <p class="stage-subtitle">Living multiple lives</p>
         </div>
-        <script src="https://d-saikrishna.github.io/dynamic-sidebar.js"></script>
+        <a class="portfolio-btn" href="Krishna Actor Portfolio.pdf" download="Krishna Actor Portfolio.pdf">
+          Acting Portfolio (PDF) ↓
+        </a>
+      </div>
 
-      </body>
-      </html>
+      <div class="filter-bar" id="reelFilterBar">
+        <button class="filter-btn active" data-filter="all">All (5)</button>
+        <button class="filter-btn" data-filter="film">Shortfilms</button>
+        <button class="filter-btn" data-filter="stage">Stage</button>
+      </div>
+
+      <div class="reel-list">
+
+        <article class="reel-card" id="pothunna" data-category="film">
+          <div class="reel-top">
+            <h3 class="reel-title">Pothunna (Short Film)</h3>
+            <div class="reel-meta">
+              <span class="role-pill">Actor</span>
+              <span class="year-tag">2025</span>
+            </div>
+          </div>
+          <p class="reel-note">She’s dying to act. He can't watch her dead.</p>
+          <div class="yt-lite" data-id="eVXmtHGpBYQ" data-title="Pothunna Short Film">
+            <img src="https://i.ytimg.com/vi/eVXmtHGpBYQ/hqdefault.jpg" alt="Pothunna Short Film thumbnail" loading="lazy">
+            <div class="yt-play-btn" aria-label="Play Pothunna Short Film"></div>
+          </div>
+        </article>
+
+        <article class="reel-card" id="sidhu" data-category="film">
+          <div class="reel-top">
+            <h3 class="reel-title">SIDHU (Short Film)</h3>
+            <div class="reel-meta">
+              <span class="role-pill">Actor · Rahul</span>
+              <span class="year-tag">2024</span>
+            </div>
+          </div>
+          <p class="reel-note">Acted as Rahul.</p>
+          <div class="yt-lite" data-id="kx3KXnqlNxE" data-title="SIDHU Short Film">
+            <img src="https://i.ytimg.com/vi/kx3KXnqlNxE/hqdefault.jpg" alt="SIDHU Short Film thumbnail" loading="lazy">
+            <div class="yt-play-btn" aria-label="Play SIDHU Short Film"></div>
+          </div>
+        </article>
+
+        <article class="reel-card" id="iam-manto" data-category="stage">
+          <div class="reel-top">
+            <h3 class="reel-title">Monologue — Saadat Hassan Manto</h3>
+            <div class="reel-meta">
+              <span class="role-pill">First Stage Piece</span>
+              <span class="year-tag">2023</span>
+            </div>
+          </div>
+          <p class="reel-note">Performed a monologue of Saadat Hassan Manto in my first theatrical performance.</p>
+          <div class="yt-lite" data-id="5HSWG1XszNc" data-title="Monologue - Saadat Hassan Manto">
+            <img src="https://i.ytimg.com/vi/5HSWG1XszNc/hqdefault.jpg" alt="Monologue - Saadat Hassan Manto thumbnail" loading="lazy">
+            <div class="yt-play-btn" aria-label="Play Saadat Hassan Manto Monologue"></div>
+          </div>
+        </article>
+
+        <article class="reel-card" id="unsent" data-category="film">
+          <div class="reel-top">
+            <h3 class="reel-title">UNSENT (Microfilm)</h3>
+            <div class="reel-meta">
+              <span class="role-pill">Writer &amp; Actor</span>
+              <span class="year-tag">2023</span>
+            </div>
+          </div>
+          <p class="reel-note">Wrote and acted in this microfilm, directed and produced by my best friend Nanda Kishore.</p>
+          <div class="yt-lite" data-id="3X_xKJdklnE" data-title="UNSENT Microfilm">
+            <img src="https://i.ytimg.com/vi/3X_xKJdklnE/hqdefault.jpg" alt="UNSENT Microfilm thumbnail" loading="lazy">
+            <div class="yt-play-btn" aria-label="Play UNSENT Microfilm"></div>
+          </div>
+        </article>
+
+        <article class="reel-card" id="fisherman-act" data-category="stage">
+          <div class="reel-top">
+            <h3 class="reel-title">Fisherman Act (NITK)</h3>
+            <div class="reel-meta">
+              <span class="role-pill">Stage Act</span>
+              <span class="year-tag">2014</span>
+            </div>
+          </div>
+          <p class="reel-note">Performed Kamal Haasan's fisherman act from <em>Shubha Sankalpam</em> at NITK. The video quality is bad, but it is one that instills confidence in me :)</p>
+          <div class="yt-lite" data-id="xqkgYQtbTWU" data-title="Fisherman Act at NITK">
+            <img src="https://i.ytimg.com/vi/xqkgYQtbTWU/hqdefault.jpg" alt="Fisherman Act at NITK thumbnail" loading="lazy">
+            <div class="yt-play-btn" aria-label="Play Fisherman Act"></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://d-saikrishna.github.io/dynamic-sidebar.js"></script>
+  <script>
+    const reelButtons = document.querySelectorAll('#reelFilterBar .filter-btn');
+    const reelCards = document.querySelectorAll('.reel-card');
+
+    reelButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        reelButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        reelCards.forEach(card => {
+          const matches = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+
+    document.querySelectorAll('.yt-lite').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.id;
+        const title = el.dataset.title || 'YouTube video';
+        el.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>

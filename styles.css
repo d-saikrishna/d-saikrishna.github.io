@@ -1,7 +1,16 @@
 html {
   font-family: "PT Sans", Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-size: 20px;
+  line-height: 1.55;
+  font-size: 17px;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: #222;
+  background-color: #fafafa;
 }
 
 .dp {
@@ -16,12 +25,17 @@ html {
   height: 100%;
 }
 .sidebar {
-  padding: 1%;
+  padding: 1rem;
   width: 100%;
   text-align: center;
-  background-color: #c00161;
-  color: rgba(255,255,255,.5);
+  background-color: #265a87;
+  color: rgba(255, 255, 255, 0.85);
   box-sizing: border-box;
+}
+
+.sidebar-about img {
+  width: 110px;
+  border-radius: 50%;
 }
 
 .sidebar a {
@@ -34,20 +48,15 @@ html {
 }
 
 .content {
-  width: 95%;
-  padding: 3%;
-  margin:0;
-  display: block;
+  width: 100%;
+  padding: 1.5rem;
+  margin: 0;
   box-sizing: border-box;
 }
 
 .sidebar-about {
   text-align: center;
   width: 100%;
-}
-
-.sidebar-about img {
-  width: 30%;
 }
 
 .sidebar-about h1 {
@@ -150,7 +159,53 @@ img{
     width: 100%;
     height: 600;
   }
-  @media (min-width: 1300px)
+  
+/* 4. Essay body & bottom navigation buttons */
+.content p,
+.content li {
+  color: #2b2b2b;
+  max-width: 72ch;
+}
+
+.content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.content .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  width: auto;
+  margin-top: 1.75rem;
+}
+
+.content .button {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  background-color: #fff;
+  border: 1px solid #265a87;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.content .button a {
+  color: #265a87;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.content .button:hover {
+  background-color: #265a87;
+}
+
+.content .button:hover a {
+  color: #fff;
+}
+  @media (min-width: 960px)
   {
     html {
       font-family: "PT Sans", Helvetica, Arial, sans-serif;
@@ -168,35 +223,38 @@ img{
     }
     
     .container {
-      display: flex;
-      width: 100%;
-      padding: 0;
-      margin: 0;
-      box-sizing: border-box;
-      height: 100%;
-    }
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
     
-    .sidebar {
-      position: fixed;
-      width: 22%;
-      text-align: left;
-      background-color: #265a87;
-      color: rgba(255,255,255,.5);
-      overflow: scroll;
-      padding: 1%;
-      margin:0;
-      box-sizing: border-box;
-      height: 100%; /* Ensure the sidebar takes the full height of the container */
-    }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    text-align: left;
+    background-color: #265a87;
+    color: rgba(255, 255, 255, 0.85);
+    overflow-y: auto;
+    padding: 1.5rem 1.25rem;
+    margin: 0;
+    box-sizing: border-box;
+  }
 
-    .sidebar-about {
-      text-align: center;
-      width: 100%;
-    }
-
-    .sidebar-about img {
-      width: 60%;
-    }
+  .sidebar-about {
+    text-align: center;
+    width: 100%;
+  }
+  
+  .sidebar-about img {
+    width: 120px;
+    border-radius: 50%;
+  }
    
     .sidebar a {
       color: #fff;
@@ -208,23 +266,26 @@ img{
     }
       
     .content {
-      padding: 3%;
-      box-sizing: border-box;
-      margin-left: 22%;
-      padding-right: 12%;
-    }
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    max-width: 900px;
+    padding: 2.5rem 3rem;
+    box-sizing: border-box;
+  }
   
-    .sidebar-about h1 {
-      font-size: 150%;
-      font-family: "PT Sans", "Abril Fatface", serif;
-      color: #fff;
-    }
+   .sidebar-about h1 {
+    font-size: 1.45rem;
+    font-family: "PT Sans", Helvetica, Arial, sans-serif;
+    color: #fff;
+    margin-top: 0.75rem;
+  }
   
-    .sidebar-about .lead {
-      display: block;
-      font-size: 110%;
-      text-align: left;
-    }
+   .sidebar-about .lead {
+    display: block;
+    font-size: 0.95rem;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.88);
+  }
     
     h1, h2, h3, h4, h5, h6 {
       margin-bottom: .5rem;
@@ -244,19 +305,21 @@ img{
     }
     
     .sidebar-nav-item {
-      display: block;
-      line-height: 1.75;
-    }
+    display: block;
+    line-height: 1.75;
+    font-size: 0.95rem;
+  }
 
     .sidebar-nav-item::after {
-      content: "";
-    }
+    content: "";
+  }
   
     .sidebar-nav-external {
-      font-size: 80%;
-      display: block;
-      box-sizing: border-box;
-    }
+    font-size: 0.85rem;
+    display: block;
+    box-sizing: border-box;
+    margin: 0.3rem 0;
+  }
   
     img{
       max-width: 95%;
