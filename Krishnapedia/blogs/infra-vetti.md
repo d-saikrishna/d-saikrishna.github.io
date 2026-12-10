@@ -1,4 +1,4 @@
-# Infrastructure built atop caste system.
+# Infrastructure built atop vetti.
 
 In “Discovery of India”, Jawaharlal Nehru described India this way:
 
